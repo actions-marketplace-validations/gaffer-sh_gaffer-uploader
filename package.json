@@ -1,7 +1,7 @@
 {
   "name": "gaffer-uploader",
   "description": "GitHub Action that installs the open-source gaffer CLI and uploads test reports to Gaffer (multipart up to 5 GB per file)",
-  "version": "2.0.1",
+  "version": "2.7.1",
   "author": "Gaffer <support@gaffer.sh>",
   "private": true,
   "homepage": "https://github.com/gaffer-sh/gaffer-uploader",
@@ -26,7 +26,7 @@
     "format:write": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . -c ./.github/linters/.eslintrc.yml",
-    "package": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
+    "package": "ncc build src/index.ts -o dist --source-map --license licenses.txt && ncc build src/logs/index.ts -o dist/logs --source-map --license licenses.txt && ncc build src/logs/reader-index.ts -o dist/logs/reader --source-map --license licenses.txt",
     "package:watch": "pnpm run package -- --watch",
     "test": "jest",
     "all": "pnpm run format:write && pnpm run lint && pnpm run test && pnpm run coverage && pnpm run package",
